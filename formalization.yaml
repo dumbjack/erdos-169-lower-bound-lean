@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: Gerver's Asymptotic Lower Bound for Erdős Problem 169
+  description: Lean 4 formalization of Gerver's (1977) asymptotic lower bound
+    (`Erdos169.erdos_169.lower_bound`) from FormalConjectures/ErdosProblems/169.lean,
+    proving that for every ε > 0 and all sufficiently large k, f(k) ≥ (1 - ε) k log k,
+    where f(k) is the supremum of reciprocal sums over k-AP-free sets of positive integers.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11B25
+  - 11N05
+  - 05D10
+sources:
+- title: The sum of the reciprocals of a set of integers with no arithmetic progression of k terms
+  authors:
+  - Joseph L. Gerver
+  location: Proc. Amer. Math. Soc. 62 (1977), 211–214
+  type: paper
+  relationship: formalizes
+  note: Establishes the asymptotic lower bound f(k) ≥ (1 - o(1)) k log k for the extremal
+    reciprocal sum of k-AP-free sets of positive integers (formalized as Erdos169.erdos_169.lower_bound).
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/169.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/169.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos169.erdos_169.lower_bound.'
+- title: google-deepmind/formal-conjectures (FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean
+  type: other
+  relationship: adapts
+  note: 'Source of arithmetic progression predicates: Set.IsAPOfLengthWith, Set.IsAPOfLength, Set.IsAPOfLengthFree.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/169.lean
+  relationship: adapts
+  note: Adapted Erdos169.erdos_169.lower_bound from upstream commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000016&version=1
+  relationship: background
+  note: Conditional Lean 4 formalizations of finiteness and uniform tail bounds for Erdős Problem 169 assuming Erdős Problem 3 (does not address erdos_169.lower_bound).
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000026&version=1
+  relationship: background
+  note: Fixed-k computational lower bound f(4) > 4.441121944348 for Erdős Problem 169 (does not address the asymptotic bound erdos_169.lower_bound).
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos169.erdos_169.lower_bound from
+    google-deepmind/formal-conjectures (0 sorry in Solution.lean and its supporting
+    PNT modules; Challenge.lean intentionally retains a sorry placeholder for comparator
+    statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos169
+  statements:
+  - name: erdos_169.lower_bound
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/169.lean at
+      commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
